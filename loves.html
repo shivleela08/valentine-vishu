@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine Vishu ❤️</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial;
+text-align:center;
+color:white;
+background:linear-gradient(to right,#ff4d6d,#ff99cc);
+}
+
+/* Heading */
+.valentine{
+font-size:45px;
+margin-top:40px;
+animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px white;}
+to{text-shadow:0 0 30px yellow;}
+}
+
+/* Letter */
+#letter{
+width:80%;
+margin:auto;
+font-size:20px;
+margin-top:20px;
+}
+
+/* Buttons */
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+margin:10px;
+}
+
+#yesBtn{
+background:white;
+color:red;
+}
+
+#noBtn{
+background:black;
+color:white;
+position:fixed;
+top:60%;
+left:60%;
+transition:0.3s;
+}
+
+/* Love Message */
+#loveMessage{
+display:none;
+font-size:55px;
+margin-top:30px;
+animation:loveGlow 1s infinite alternate;
+}
+
+@keyframes loveGlow{
+from{text-shadow:0 0 10px white;}
+to{text-shadow:0 0 40px yellow;}
+}
+
+/* Ring */
+#ring{
+font-size:70px;
+display:none;
+animation:pop 0.8s ease forwards;
+}
+
+@keyframes pop{
+0%{transform:scale(0);}
+100%{transform:scale(1);}
+}
+
+/* Heart Rain */
+.heart{
+position:absolute;
+color:red;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);opacity:1;}
+100%{transform:translateY(110vh);opacity:0;}
+}
+
+/* Fireworks */
+canvas{
+position:absolute;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="valentine">Happy Valentine Day Vishu ❤️</h1>
+
+<div id="letter"></div>
+
+<button id="yesBtn" onclick="sayYes()">YES ❤️</button>
+<button id="noBtn" onmouseover="moveNo()">NO 😢</button>
+
+<div id="ring">💍</div>
+<div id="loveMessage">I LOVE YOU VISHU ❤️</div>
+
+<audio autoplay loop>
+<source src="tera-ban-jaunga.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+
+/* Typewriter */
+const text="Vishu, from the moment I saw you, my heart chose you. You are my forever, my always, my everything ❤️";
+let i=0;
+function typeWriter(){
+if(i<text.length){
+document.getElementById("letter").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeWriter,50);
+}
+}
+typeWriter();
+
+/* YES */
+function sayYes(){
+document.getElementById("loveMessage").style.display="block";
+document.getElementById("ring").style.display="block";
+}
+
+/* FIXED NO BUTTON */
+function moveNo(){
+const no=document.getElementById("noBtn");
+
+let maxX=window.innerWidth-no.offsetWidth;
+let maxY=window.innerHeight-no.offsetHeight;
+
+let randomX=Math.random()*maxX;
+let randomY=Math.random()*maxY;
+
+no.style.left=randomX+"px";
+no.style.top=randomY+"px";
+}
+
+/* Heart Rain */
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*30+20+"px";
+heart.style.animationDuration=Math.random()*3+3+"s";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(createHeart,300);
+
+/* Fireworks */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function firework(){
+let x=Math.random()*canvas.width;
+let y=Math.random()*canvas.height/2;
+for(let i=0;i<60;i++){
+ctx.beginPath();
+ctx.arc(x+Math.random()*120-60,
+y+Math.random()*120-60,
+3,0,Math.PI*2);
+ctx.fillStyle="white";
+ctx.fill();
+}
+}
+
+setInterval(()=>{
+ctx.clearRect(0,0,canvas.width,canvas.height);
+firework();
+},800);
+
+</script>
+
+</body>
+</html>
